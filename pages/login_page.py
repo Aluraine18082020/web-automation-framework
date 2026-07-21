@@ -3,7 +3,6 @@ from selenium.webdriver.common.by import By
 from config.config import BASE_URL
 from pages.base_page import BasePage
 
-
 class LoginPage(BasePage):
     USERNAME = (By.ID, "username")
     PASSWORD = (By.ID, "password")
