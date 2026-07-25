@@ -1,0 +1,5 @@
+[32mINFO    [0m utils.logger:login_page.py:16 Open Login Page
+[32mINFO    [0m utils.logger:login_page.py:21 Enter username
+[32mINFO    [0m utils.logger:login_page.py:26 Enter password
+[32mINFO    [0m utils.logger:login_page.py:30 Click Login Button
+[32mINFO    [0m utils.logger:login_page.py:45 Verify login success

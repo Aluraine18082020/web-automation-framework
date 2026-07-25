@@ -9,11 +9,17 @@ def pytest_addoption(parser):
         action="store",
         default="edge"
     )
+    parser.addoption(
+        "--headless",
+        action="store_true",
+        default=False,
+    )
 
 @pytest.fixture
 def driver(request):
     browser = request.config.getoption("--browser")
-    driver = BrowserManager.get_driver(browser)
+    headless = request.config.getoption("--headless")
+    driver = BrowserManager.get_driver(browser, headless)
     yield driver
     driver.quit()
 

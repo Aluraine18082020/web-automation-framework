@@ -2,6 +2,7 @@ from selenium.webdriver.common.by import By
 from config.config import BASE_URL
 from pages.base_page import BasePage
 from utils.logger import logger
+import allure
 
 class LoginPage(BasePage):
     USERNAME = (By.ID, "username")
@@ -10,14 +11,17 @@ class LoginPage(BasePage):
     SUCCESS_MESSAGE = (By.TAG_NAME, "h1")
     ERROR_MESSAGE = (By.ID, "error")
 
+    @allure.step("Open Login Page")
     def open(self):
         logger.info ("Open Login Page")
         self.driver.get(BASE_URL)
 
+    @allure.step("Enter Username")
     def enter_username(self, username):
         logger.info ("Enter username")
         self.type(self.USERNAME, username)
 
+    @allure.step("Enter Password")
     def enter_password(self, password):
         logger.info ("Enter password")
         self.type(self.PASSWORD, password)

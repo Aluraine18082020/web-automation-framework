@@ -2,6 +2,11 @@ import pytest
 import allure
 from pages.login_page import LoginPage
 
+@allure.feature("Login")
+@allure.story("Positive & Negative Login")
+@allure.title("Verify login with multiple credential combinations")
+@allure.description("Verify login functionality using valid and invalid credentials.")
+@allure.severity(allure.severity_level.NORMAL)
 @pytest.mark.parametrize(
     "username,password,expected_message",
     [
@@ -22,6 +27,8 @@ def test_login(driver, username, password, expected_message):
     else:
         login.verify_login_failed(expected_message)
 
+@allure.feature("Login")
+@allure.story("Invalid Password")
 def test_invalid_password(driver):
     login = LoginPage(driver)
     login.open()
