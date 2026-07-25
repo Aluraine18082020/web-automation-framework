@@ -1,25 +1,25 @@
+import config.config as app_config
 from selenium import webdriver
-from config.config import IMPLICIT_WAIT
 
 class BrowserManager:
     @staticmethod
-    def get_driver(browser, headless=False):    
-        browser = browser.lower()
+    def get_driver():
+        browser = app_config.config.BROWSER.lower()
+
         if browser == "edge":
             options = webdriver.EdgeOptions()
-            if headless:
-                options.add_argument("--headless")
+
+            if app_config.config.HEADLESS:
+                options.add_argument("--headless=new")
+                options.add_argument("--window-size=1920,1080")
+
             driver = webdriver.Edge(options=options)
-
-        elif browser == "chrome":
-            options = webdriver.ChromeOptions()
-            driver = webdriver.Chrome(options=options)
-
-        elif browser == "firefox":
-            options = webdriver.FirefoxOptions()
-            driver = webdriver.Firefox(options=options)
         else:
             raise Exception(f"Browser '{browser}' is not supported.")
-        driver.maximize_window()
-        driver.implicitly_wait(IMPLICIT_WAIT)
+
+        if not app_config.config.HEADLESS:
+            driver.maximize_window()
+
+        driver.implicitly_wait(app_config.config.IMPLICIT_WAIT)
+
         return driver

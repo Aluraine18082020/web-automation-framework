@@ -1,5 +1,5 @@
 from selenium.webdriver.common.by import By
-from config.config import BASE_URL
+import config.config as app_config
 from pages.base_page import BasePage
 from utils.logger import logger
 import allure
@@ -14,7 +14,8 @@ class LoginPage(BasePage):
     @allure.step("Open Login Page")
     def open(self):
         logger.info ("Open Login Page")
-        self.driver.get(BASE_URL)
+        print(app_config.config.BASE_URL)
+        self.driver.get(app_config.config.BASE_URL)
 
     @allure.step("Enter Username")
     def enter_username(self, username):
