@@ -1,6 +1,7 @@
 import pytest
 import allure
 from pages.login_page import LoginPage
+from data.login_data import login_test_data
 
 @allure.feature("Login")
 @allure.story("Positive & Negative Login")
@@ -9,14 +10,7 @@ from pages.login_page import LoginPage
 @allure.severity(allure.severity_level.NORMAL)
 @pytest.mark.parametrize(
     "username,password,expected_message",
-    [
-        ("student", "Password123", "Logged In Successfully"),
-        ("student", "WrongPassword", "Your password is invalid!"),
-        ("wronguser", "Password123", "Your username is invalid!"),
-        ("", "Password123", "Your username is invalid!"),
-        ("student", "", "Your password is invalid!"),
-        ("", "", "Your username is invalid!"),
-    ]
+    login_test_data
 )
 def test_login(driver, username, password, expected_message):
     login = LoginPage(driver)
